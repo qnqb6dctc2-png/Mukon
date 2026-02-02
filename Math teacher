@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumon – Semana 1</title>
+
+<style>
+body{font-family:Arial;margin:15px}
+.card{border:1px solid #ccc;padding:12px;border-radius:10px;margin-bottom:12px}
+input,select,button{width:100%;padding:8px;margin:5px 0}
+button{background:#000;color:#fff;border:0;border-radius:8px}
+</style>
+</head>
+
+<body>
+
+<h2>Treino Kumon – Semana 1</h2>
+
+<div class="card">
+Nome:
+<input id="nome">
+
+Dia:
+<select id="dia">
+<option value="seg">Segunda</option>
+<option value="ter">Terça</option>
+<option value="qua">Quarta</option>
+<option value="qui">Quinta</option>
+<option value="sex">Sexta</option>
+</select>
+
+<button onclick="start()">Começar</button>
+<div id="tempo">00:00</div>
+</div>
+
+<div class="card" id="area"></div>
+
+<div class="card">
+Problema:
+<p id="prob"></p>
+<input id="respProb">
+<button onclick="corrigir()">Corrigir</button>
+</div>
+
+<script>
+let inicio,t;
+
+const dados={
+seg:[[8,7,15],[9,6,15],[5,9,14]],
+ter:[[15,7,8],[14,6,8],[13,5,8]],
+qua:[[9,7,16],[16,8,8],[6,8,14]],
+qui:[[7,7,14],[16,7,9]],
+sex:[[9,8,17],[17,9,8]]
+};
+
+const prob={
+seg:[12,9,21],
+ter:[20,7,13],
+qua:[10,6,4,12],
+qui:[24,12,6,18],
+sex:[30,12,5,23]
+};
+
+function start(){
+inicio=Date.now();
+t=setInterval(()=>{
+let s=Math.floor((Date.now()-inicio)/1000);
+document.getElementById("tempo").innerText="Tempo: "+s+"s";
+},1000);
+
+let d=document.getElementById("dia").value;
+let html="";
+
+dados[d].forEach((x,i)=>{
+html+=`${i+1}) ${x[0]} + ${x[1]} = <input id='c${i}'><br>`;
+});
+
+document.getElementById("area").innerHTML=html;
+
+let p=prob[d];
+document.getElementById("prob").innerText=
+`Tinha ${p[0]}. Ganhou ${p[1]}. Deu ${p[2]}. Quantas sobrou?`;
+}
+
+function corrigir(){
+clearInterval(t);
+
+let d=document.getElementById("dia").value;
+let certo=0;
+
+dados[d].forEach((x,i)=>{
+if(document.getElementById("c"+i).value==x[2])certo++;
+});
+
+let p=prob[d];
+if(document.getElementById("respProb").value==p[3])certo++;
+
+alert("Acertos: "+certo);
+}
+</script>
+
+</body>
+</html>
